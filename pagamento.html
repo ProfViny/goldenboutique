@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagamento | Golden Boutique</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="logo">GOLDEN BOUTIQUE</div>
+        <nav>
+            <a href="index.html">Início</a>
+            <a href="#">Coleções</a>
+            <a href="#">Sobre Nós</a>
+            <a href="#">Contato</a>
+        </nav>
+    </header>
+
+    <main class="payment-page">
+        <section class="payment-wrapper">
+            <div class="payment-summary">
+                <h2>Resumo da compra</h2>
+                <div class="summary-product">
+                    <img id="summary-image" src="img/img2vestido.jpeg" alt="Produto">
+                    <div>
+                        <h3 id="summary-name">Produto Golden Boutique</h3>
+                        <p id="summary-price">R$ 0,00</p>
+                    </div>
+                </div>
+
+                <div class="credit-card-preview" id="card-preview">
+                    <div class="card-top">
+                        <span>GOLDEN CARD</span>
+                        <i class="fas fa-wifi"></i>
+                    </div>
+                    <div class="chip"></div>
+                    <p class="card-number" id="preview-number">#### #### #### ####</p>
+                    <div class="card-bottom">
+                        <div>
+                            <small>Nome</small>
+                            <p id="preview-name">SEU NOME</p>
+                        </div>
+                        <div>
+                            <small>Validade</small>
+                            <p id="preview-validity">MM/AA</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <form class="payment-form" id="payment-form">
+                <h2>Dados do cartão</h2>
+                <div class="form-group">
+                    <label for="card-name">Nome impresso no cartão</label>
+                    <input type="text" id="card-name" placeholder="Ex: Maria Silva" required>
+                </div>
+                <div class="form-group">
+                    <label for="card-number">Número do cartão</label>
+                    <input type="text" id="card-number" maxlength="19" placeholder="0000 0000 0000 0000" required>
+                </div>
+                <div class="form-line">
+                    <div class="form-group">
+                        <label for="card-validity">Validade</label>
+                        <input type="text" id="card-validity" maxlength="5" placeholder="MM/AA" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="card-cvv">CVV</label>
+                        <input type="text" id="card-cvv" maxlength="3" placeholder="123" required>
+                    </div>
+                </div>
+
+                <h2>Endereço de entrega</h2>
+                <div class="form-group">
+                    <label for="cep">CEP</label>
+                    <input type="text" id="cep" placeholder="00000-000" required>
+                </div>
+                <div class="form-group">
+                    <label for="address">Endereço completo</label>
+                    <input type="text" id="address" placeholder="Rua, número, bairro, cidade e estado" required>
+                </div>
+                <div class="form-group">
+                    <label for="complement">Complemento</label>
+                    <input type="text" id="complement" placeholder="Apartamento, bloco, referência...">
+                </div>
+
+                <button type="submit" class="finish-btn">Confirmar pagamento</button>
+            </form>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

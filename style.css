@@ -1,0 +1,836 @@
+/* Configurações Gerais e Paleta de Cores */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #fcfbf7;
+    color: #1c281f; /* Verde Militar Escuro */
+}
+
+/* Header e Menu */
+header {
+    background-color: #2f3e32; /* Verde Militar Principal */
+    color: #daa520; /* Dourado */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    border-bottom: 3px solid #daa520;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+nav a:hover, nav a.active {
+    color: #daa520;
+}
+
+/* Carrossel */
+/* ==========================================
+   CARROSSEL ATUALIZADO (100% LARGURA E MAIS FINO)
+   ========================================== */
+   .carousel-container {
+    position: relative;
+    width: 90%;
+    max-width: 95%; /* Ocupa toda a extensão horizontal da tela */
+    margin: 0 auto 30px auto; /* Encosta no header e adiciona margem apenas abaixo */
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    height: 660px; /* Define uma altura fixa mais fina e elegante */
+}
+
+.carousel-slide {
+    display: none;
+    width: 100%;
+    height: 100%;
+}
+
+.carousel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Recorta e preenche o espaço sem distorcer o texto ou a imagem */
+    display: block;
+}
+
+.fade {
+    animation: fadeEffect 0.8s ease-in-out;
+}
+
+@keyframes fadeEffect {
+    from { opacity: 0.5; } 
+    to { opacity: 1; }
+}
+
+.active {
+    display: block;
+}
+
+/* Setas de Controle do Carrossel */
+.carousel-prev, .carousel-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(28, 40, 31, 0.5); /* Fundo verde militar translúcido */
+    color: #daa520; /* Setas em dourado */
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    font-size: 24px;
+    padding: 12px 16px;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.3s ease;
+    user-select: none;
+}
+
+.carousel-prev {
+    left: 0;
+    border-radius: 0 4px 4px 0;
+}
+
+.carousel-next {
+    right: 0;
+    border-radius: 4px 0 0 4px;
+}
+
+.carousel-prev:hover, .carousel-next:hover {
+    background-color: #2f3e32;
+    color: #fff;
+    border-color: #daa520;
+}
+
+@keyframes fadeEffect {
+    from {opacity: .4} 
+    to {opacity: 1}
+}
+
+.active {
+    display: block;
+}
+
+/* Vitrine de Produtos */
+.products-section {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.products-section h2 {
+    text-align: center;
+    color: #2f3e32;
+    margin-bottom: 30px;
+    font-size: 28px;
+    letter-spacing: 1px;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.product-card {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    padding: 20px;
+    text-align: center;
+    border-radius: 5px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(47, 62, 50, 0.2);
+    border-color: #daa520;
+}
+
+.product-card img {
+    width: 100%;
+    border-radius: 3px;
+    margin-bottom: 15px;
+}
+
+.product-card h3 {
+    font-size: 18px;
+    color: #2f3e32;
+    margin-bottom: 10px;
+}
+
+.full-price {
+    font-size: 20px;
+    font-weight: bold;
+    color: #2f3e32;
+}
+
+.installments {
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 15px;
+}
+
+.buy-btn {
+    background-color: #2f3e32;
+    color: #fff;
+    border: 1px solid #daa520;
+    padding: 10px 25px;
+    cursor: pointer;
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.buy-btn:hover {
+    background-color: #daa520;
+    color: #2f3e32;
+}
+
+/* Rodapé */
+footer {
+    background-color: #1c281f;
+    color: #fff;
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 50px;
+    border-top: 2px solid #daa520;
+}
+
+.social-icons {
+    margin-top: 15px;
+}
+
+.social-icons a {
+    color: #daa520;
+    font-size: 24px;
+    margin: 0 10px;
+    transition: color 0.3s;
+}
+
+.social-icons a:hover {
+    color: #fff;
+}
+
+/* Modal e Roleta de Saída (Exit Intent) */
+.modal {
+    display: none; 
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.7);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: #fff;
+    padding: 30px;
+    border: 3px solid #daa520;
+    border-radius: 10px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+}
+
+.modal-content h3 {
+    color: #2f3e32;
+    margin-bottom: 10px;
+}
+
+/* ==========================================
+   NOVA ESTRUTURA DA ROLETA COM TEXTOS
+   ========================================== */
+/* ==========================================
+   ROLETA COM TEXTOS VISÍVEIS E ALINHADOS
+   ========================================== */
+.roulette-container {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    margin: 30px auto;
+    border-radius: 50%;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.wheel {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    border-radius: 50%;
+    border: 8px solid #D4AF37; /* Borda Dourada */
+    overflow: hidden;
+    transition: transform 4s cubic-bezier(0.1, 0.8, 0.1, 1);
+}
+
+/* Base de cada fatia (ângulo de 60 graus para 6 prêmios) */
+.slice {
+    position: absolute;
+    width: 50%;
+    height: 50%;
+    transform-origin: 100% 100%;
+    transform: rotate(calc(60deg * var(--i))) skewY(30deg);
+    left: 0;
+    top: 0;
+}
+
+/* Cores alternadas das fatias (Verde Militar) */
+.slice:nth-child(odd) { background-color: #2D3B32; }
+.slice:nth-child(even) { background-color: #1E2922; }
+
+/* Posicionamento do texto para ficar visível e legível na roleta */
+.slice span {
+    position: absolute;
+    left: -100%;
+    top: 0;
+    width: 200%;
+    height: 200%;
+    text-align: center;
+    padding-top: 35px;
+    font-family: sans-serif;
+    font-size: 12px;
+    font-weight: bold;
+    color: #D4AF37; /* Letras em dourado */
+    transform: skewY(-30deg) rotate(30deg); /* Corrige a distorção do skew */
+    display: block;
+}
+
+/* Seta indicadora no topo */
+.arrow {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    border-top: 25px solid #D4AF37;
+    z-index: 100;
+}
+
+/* Novo Botão RESGATAR AGORA */
+/* ==========================================
+   BOTÕES DO MODAL REESTILIZADOS
+   ========================================== */
+
+/* Botão de Girar / Sortear (Agora elegante e combinando) */
+#spin-btn {
+    background-color: #2D3B32; /* Verde militar */
+    color: #D4AF37; /* Dourado */
+    border: 2px solid #D4AF37;
+    padding: 14px 30px;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    text-transform: uppercase;
+    width: 100%;
+    margin-top: 15px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+#spin-btn:hover {
+    background-color: #D4AF37; /* Inverte as cores no hover */
+    color: #2D3B32;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+}
+
+/* Estado desabilitado enquanto a roleta gira */
+#spin-btn:disabled {
+    background-color: #555 !important;
+    color: #aaa !important;
+    border-color: #777 !important;
+    cursor: not-allowed;
+    animation: none !important;
+}
+
+/* Botão RESGATAR AGORA */
+#redeem-btn {
+    background-color: #D4AF37; /* Dourado */
+    color: #2D3B32; /* Verde militar */
+    border: 2px solid #D4AF37;
+    padding: 14px 30px;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    text-transform: uppercase;
+    width: 100%;
+    margin-top: 20px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    animation: pulse 1.5s infinite; 
+}
+
+#redeem-btn:hover {
+    background-color: #2D3B32;
+    color: #D4AF37;
+    box-shadow: 0 4px 15px rgba(47, 62, 50, 0.4);
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}
+
+/* ==========================================
+   NOVO DESIGN: SORTEADOR EM CASCATA (SLOT)
+   ========================================== */
+   .slot-machine-container {
+    margin: 30px auto;
+    width: 260px;
+    height: 70px;
+    position: relative;
+}
+
+.slot-window {
+    width: 100%;
+    height: 100%;
+    background-color: #1E2922; /* Fundo Verde Escuro */
+    border: 4px solid #D4AF37;  /* Moldura Dourada */
+    border-radius: 8px;
+    overflow: hidden;          /* Esconde os prêmios acima e abaixo */
+    position: relative;
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.8), 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.slot-strip {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    transition: top 4s cubic-bezier(0.1, 0.8, 0.1, 1); /* Efeito suave de frenagem */
+}
+
+.slot-item {
+    height: 62px; /* Altura exata compensando as bordas do container */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: bold;
+    color: #D4AF37; /* Escrita Dourada */
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+}
+
+/* Setas Indicadoras Laterais de Seleção */
+.slot-arrow-left, .slot-arrow-right {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    z-index: 10;
+}
+
+.slot-arrow-left {
+    left: 5px;
+    border-top: 8px solid transparent;
+    border-bottom: 8px solid transparent;
+    border-left: 12px solid #D4AF37;
+}
+
+.slot-arrow-right {
+    right: 5px;
+    border-top: 8px solid transparent;
+    border-bottom: 8px solid transparent;
+    border-right: 12px solid #D4AF37;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+    100% { transform: scale(1); }
+}
+
+/* ==========================================
+   PÁGINAS DE PRODUTO, PAGAMENTO E SUCESSO
+   ========================================== */
+.checkout-page,
+.payment-page,
+.success-page {
+    max-width: 1200px;
+    margin: 45px auto;
+    padding: 0 20px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 22px;
+    color: #2f3e32;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.back-link:hover {
+    color: #daa520;
+}
+
+.product-detail-card,
+.payment-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    background: #fff;
+    border: 1px solid rgba(218, 165, 32, 0.35);
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 8px 25px rgba(47, 62, 50, 0.12);
+}
+
+.product-detail-image {
+    background: #f4f0e7;
+    border-radius: 10px;
+    overflow: hidden;
+    min-height: 520px;
+}
+
+.product-detail-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.product-detail-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.tag-product {
+    width: fit-content;
+    background: rgba(218, 165, 32, 0.15);
+    color: #2f3e32;
+    border: 1px solid #daa520;
+    padding: 7px 12px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+
+.product-detail-info h1,
+.payment-summary h2,
+.payment-form h2,
+.success-card h1 {
+    color: #2f3e32;
+}
+
+.product-detail-info h1 {
+    font-size: 34px;
+    line-height: 1.1;
+    margin-bottom: 12px;
+}
+
+.detail-description {
+    color: #666;
+    margin-bottom: 24px;
+    line-height: 1.6;
+}
+
+.price-box {
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+    padding: 22px 0;
+    margin-bottom: 22px;
+}
+
+.old-price {
+    color: #999;
+    text-decoration: line-through;
+    margin-bottom: 4px;
+}
+
+.detail-price {
+    font-size: 34px;
+    font-weight: 900;
+    color: #2f3e32;
+}
+
+.detail-installments {
+    color: #777;
+    margin-top: 4px;
+}
+
+.coupon-box label,
+.form-group label {
+    display: block;
+    color: #2f3e32;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.coupon-row {
+    display: flex;
+    gap: 10px;
+}
+
+.coupon-row input,
+.form-group input {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #d8d8d8;
+    border-radius: 6px;
+    outline: none;
+    background: #fcfbf7;
+}
+
+.coupon-row input:focus,
+.form-group input:focus {
+    border-color: #daa520;
+    box-shadow: 0 0 0 3px rgba(218, 165, 32, 0.12);
+}
+
+.coupon-row button,
+.finish-btn {
+    background-color: #2f3e32;
+    color: #fff;
+    border: 1px solid #daa520;
+    padding: 13px 22px;
+    cursor: pointer;
+    font-weight: 800;
+    text-transform: uppercase;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    text-align: center;
+}
+
+.coupon-row button:hover,
+.finish-btn:hover {
+    background-color: #daa520;
+    color: #2f3e32;
+}
+
+#coupon-message {
+    margin-top: 10px;
+    color: #777;
+    font-size: 14px;
+}
+
+.finish-btn {
+    width: 100%;
+    margin-top: 22px;
+}
+
+.payment-summary,
+.payment-form {
+    min-width: 0;
+}
+
+.summary-product {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    background: #fcfbf7;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 18px 0 26px;
+}
+
+.summary-product img {
+    width: 85px;
+    height: 105px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.summary-product h3 {
+    color: #2f3e32;
+    margin-bottom: 6px;
+}
+
+.summary-product p {
+    color: #daa520;
+    font-weight: 900;
+    font-size: 20px;
+}
+
+.credit-card-preview {
+    min-height: 245px;
+    border-radius: 18px;
+    padding: 25px;
+    color: #fff;
+    background: linear-gradient(135deg, #1c281f, #2f3e32 60%, #9d7a16);
+    box-shadow: 0 16px 30px rgba(28, 40, 31, 0.25);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    position: relative;
+}
+
+.credit-card-preview::after {
+    content: "";
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.15);
+    position: absolute;
+    right: -80px;
+    top: -70px;
+}
+
+.card-top,
+.card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+.chip {
+    width: 52px;
+    height: 38px;
+    background: linear-gradient(135deg, #e8cc72, #a77b14);
+    border-radius: 8px;
+    position: relative;
+    z-index: 1;
+}
+
+.card-number {
+    font-size: 25px;
+    letter-spacing: 2px;
+    font-weight: 800;
+    position: relative;
+    z-index: 1;
+}
+
+.card-bottom small {
+    color: rgba(255,255,255,0.7);
+    text-transform: uppercase;
+}
+
+.card-bottom p {
+    font-weight: 800;
+    margin-top: 3px;
+}
+
+.payment-form .form-group {
+    margin-bottom: 16px;
+}
+
+.form-line {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.success-page {
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.success-card {
+    background: #fff;
+    border: 1px solid rgba(218, 165, 32, 0.45);
+    border-radius: 18px;
+    padding: 45px 35px;
+    max-width: 620px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 12px 35px rgba(47, 62, 50, 0.14);
+}
+
+.success-icon {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: #2f3e32;
+    color: #daa520;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    margin: 0 auto 22px;
+    border: 3px solid #daa520;
+}
+
+.success-card h1 {
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.success-card p {
+    color: #555;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.success-subtitle {
+    margin-top: 8px;
+}
+
+.success-btn {
+    display: inline-block;
+    width: auto;
+    min-width: 230px;
+}
+
+@media (max-width: 850px) {
+    header {
+        flex-direction: column;
+        gap: 14px;
+        padding: 18px 20px;
+    }
+
+    nav a {
+        margin: 0 8px;
+    }
+
+    .carousel-container {
+        height: 360px;
+    }
+
+    .product-detail-card,
+    .payment-wrapper {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+
+    .product-detail-image {
+        min-height: 360px;
+    }
+
+    .product-detail-info h1,
+    .success-card h1 {
+        font-size: 28px;
+    }
+
+    .card-number {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 520px) {
+    .coupon-row,
+    .form-line {
+        grid-template-columns: 1fr;
+        display: grid;
+    }
+}

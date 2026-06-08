@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golden Boutique | Elegância Feminina</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">GOLDEN BOUTIQUE</div>
+        <nav>
+            <a href="index.html" class="active">Início</a>
+            <a href="#">Coleções</a>
+            <a href="#">Sobre Nós</a>
+            <a href="#">Contato</a>
+        </nav>
+    </header><br>
+
+    <section class="carousel-container">
+        <div class="carousel-slide fade active">
+            <img src="img/banner1.png" alt="Banner 1">
+        </div>
+        <div class="carousel-slide fade">
+            <img src="img/banner2.png" alt="Banner 2">
+        </div>
+        <div class="carousel-slide fade">
+            <img src="img/banner3.png" alt="Banner 3">
+        </div>
+
+        <button class="carousel-prev" id="prev-banner-btn" aria-label="Anterior">&#10094;</button>
+        <button class="carousel-next" id="next-banner-btn" aria-label="Próximo">&#10095;</button>
+    </section>
+
+    <main class="products-section">
+        <h2>Destaques da Semana</h2>
+        <div class="products-grid">
+            <div class="product-card">
+                <img src="img/img2vestido.jpeg" alt="Produto Golden Boutique">
+                <h3>Vestido Tubinho Manga Longa</h3>
+                <p class="full-price">R$ 299,90</p>
+                <p class="installments">ou 3x de R$ 99,96</p>
+                <button class="buy-btn" data-name="Vestido Tubinho Manga Longa" data-price="299.90" data-image="img/img2vestido.jpeg">Comprar</button>
+            </div>
+            <div class="product-card">
+                <img src="img/img1blazer.jpeg" alt="Produto Golden Boutique">
+                <h3>Conjunto Alfaiataria</h3>
+                <p class="full-price">R$ 359,90</p>
+                <p class="installments">ou 3x de R$ 119,96</p>
+                <button class="buy-btn" data-name="Blazer Alfaiataria" data-price="359.90" data-image="img/img1blazer.jpeg">Comprar</button>
+            </div>
+            <div class="product-card">
+                <img src="img/img4sobretudo.jpeg" alt="Produto Golden Boutique">
+                <h3>Sobretudo Premium</h3>
+                <p class="full-price">R$ 399,90</p>
+                <p class="installments">ou 3x de R$ 133,30</p>
+                <button class="buy-btn" data-name="Sobretudo Premium" data-price="399.90" data-image="img/img4sobretudo.jpeg">Comprar</button>
+            </div>
+            <div class="product-card">
+                <img src="img/img3saia.jpeg" alt="Produto Golden Boutique">
+                <h3>Conjnto Saia linho e Top tube </h3>
+                <p class="full-price">R$ 249,90</p>
+                <p class="installments">ou 3x de R$ 83,30</p>
+                <button class="buy-btn" data-name="Conjnto Saia linho e Top tube" data-price="249.90" data-image="https://via.placeholder.com/250x350/2F3E32/FFFFFF?text=Camisa+Seda">Comprar</button>
+            </div>
+            <div class="product-card">
+                <img src="img/img5basic.jpeg" alt="Produto Golden Boutique">
+                <h3>Calça Alfaiataria clara e Regata Basica  </h3>
+                <p class="full-price">R$ 249,90</p>
+                <p class="installments">ou 3x de R$ 83,30</p>
+                <button class="buy-btn" data-name="Saia Midi de cetim" data-price="399.90" data-image="https://via.placeholder.com/250x350/2F3E32/FFFFFF?text=Macacão+Golden">Comprar</button>
+            </div>
+            <div class="product-card">
+                <img src="img/img6saiaetim.jpeg" alt="Produto Golden Boutique">
+                <h3>Saia Midi cetim</h3>
+                <p class="full-price">R$ 179,90</p>
+                <p class="installments">ou 3x de R$ 59,96</p>
+                <button class="buy-btn" data-name="Saia Midi cetim" data-price="179.90" data-image="https://via.placeholder.com/250x350/2F3E32/FFFFFF?text=Saia+Midi">Comprar</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Golden Boutique. Todos os direitos reservados.</p>
+        <div class="social-icons">
+            <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-facebook"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-pinterest"></i></a>
+        </div>
+    </footer>
+
+    <div id="roulette-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3>Espere! Não vá embora ainda... ✨</h3>
+            <p>Sua elegância merece um presente. Gire a roleta e veja o que você vai ganhar!</p>
+            
+            <div class="slot-machine-container">
+                <div class="slot-window">
+                    <div class="slot-arrow-left"></div>
+                    <div id="slot-strip" class="slot-strip">
+                        <div class="slot-item">10% OFF</div>
+                        <div class="slot-item">Frete Grátis</div>
+                        <div class="slot-item">Brinde</div>
+                        <div class="slot-item">15% OFF</div>
+                        <div class="slot-item">Cupom R$30</div>
+                        <div class="slot-item">Acessório</div>
+                    </div>
+                    <div class="slot-arrow-right"></div>
+                </div>
+            </div>
+            
+            <button id="spin-btn">Girar Roleta</button>
+            <p id="roulette-result"></p>
+            
+            <button id="redeem-btn" style="display: none;">RESGATAR AGORA</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
